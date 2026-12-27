@@ -1,0 +1,13 @@
+name: Build FilterFilth
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FilterFilth-Windows
+          path: build/FilterFilth_artefacts/Release/
